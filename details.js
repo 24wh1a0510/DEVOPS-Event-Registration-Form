@@ -1,59 +1,42 @@
-// Enable Fields One by One
-
 function enableLastName() {
     document.getElementById("lastName").disabled = false;
 }
-
 function enableUsername() {
     document.getElementById("username").disabled = false;
 }
-
 function enablePassword() {
     document.getElementById("password").disabled = false;
 }
-
 function enableConfirmPassword() {
     document.getElementById("confirmPassword").disabled = false;
 }
-
 function enableDOB() {
     document.getElementById("dob").disabled = false;
 }
-
 function enableMobile() {
     document.getElementById("mobile").disabled = false;
 }
-
 function enableAddress() {
     document.getElementById("address").disabled = false;
 }
-
 function enablePin() {
     document.getElementById("pin").disabled = false;
 }
-
 function enableGender() {
     document.getElementById("gender").disabled = false;
 }
-
 function enableRegister() {
     document.getElementById("registerBtn").disabled = false;
 }
-
-// -------------------- REGISTER --------------------
-
+// ---------------- REGISTER ----------------
 function register() {
-
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
-
     if (password !== confirmPassword) {
         alert("Passwords do not match!");
         return;
     }
-
     let user = {
-
         firstName: document.getElementById("firstName").value,
         lastName: document.getElementById("lastName").value,
         username: document.getElementById("username").value,
@@ -65,149 +48,110 @@ function register() {
         gender: document.getElementById("gender").value
 
     };
-
     localStorage.setItem(user.username, JSON.stringify(user));
-
     alert("Registration Successful!");
-
     window.location.href = "login.html";
 }
-
-// -------------------- LOGIN --------------------
-
+// ---------------- LOGIN ----------------
 function login() {
-
     let username = document.getElementById("loginUsername").value;
     let password = document.getElementById("loginPassword").value;
-
     let data = localStorage.getItem(username);
-
     if (data == null) {
         alert("User Not Found!");
         return;
     }
-
     let user = JSON.parse(data);
-
     if (user.password !== password) {
-        alert("Wrong Password!");
+        alert("Incorrect Password!");
         return;
     }
-
     alert("Login Successful!");
-
     displayUsers();
 }
-
-// -------------------- DISPLAY USERS --------------------
-
+// ---------------- DISPLAY USERS ----------------
 function displayUsers() {
-
     let html = `
-    <html>
-    <head>
-
-    <title>Registered Users</title>
-
-    <style>
-
-    body{
-        font-family:Arial;
-        background:#6dd5ed;
-        padding:30px;
-    }
-
-    .container{
-        max-width:800px;
-        margin:auto;
-        background:white;
-        padding:20px;
-        border-radius:10px;
-    }
-
-    h1{
-        text-align:center;
-        color:#2193b0;
-    }
-
-    .user{
-        border:1px solid #ccc;
-        padding:15px;
-        margin-top:15px;
-        border-radius:8px;
-    }
-
-    </style>
-
-    </head>
-
-    <body>
-
-    <div class="container">
-
-    <h1>Registered Users</h1>
-    `;
-
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registered Users</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+body{
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+padding:40px;
+}
+.container{
+max-width:900px;
+margin:auto;
+}
+h1{
+text-align:center;
+color:white;
+margin-bottom:30px;
+}
+.user{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+.user h3{
+color:#6a11cb;
+margin-bottom:15px;
+}
+.user p{
+margin:8px 0;
+font-size:15px;
+}
+b{
+color:#4b0082;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Registered Users</h1>
+`;
     let count = 1;
-
     for (let i = 0; i < localStorage.length; i++) {
-
         let key = localStorage.key(i);
-
         let data = localStorage.getItem(key);
-
         try {
-
             let user = JSON.parse(data);
-
             html += `
-
-            <div class="user">
-
-            <h3>User ${count}</h3>
-
-            <p><b>First Name:</b> ${user.firstName}</p>
-
-            <p><b>Last Name:</b> ${user.lastName}</p>
-
-            <p><b>Username:</b> ${user.username}</p>
-
-            <p><b>Password:</b> ${user.password}</p>
-
-            <p><b>Date of Birth:</b> ${user.dob}</p>
-
-            <p><b>Mobile:</b> ${user.mobile}</p>
-
-            <p><b>Address:</b> ${user.address}</p>
-
-            <p><b>PIN Code:</b> ${user.pin}</p>
-
-            <p><b>Gender:</b> ${user.gender}</p>
-
-            </div>
-
-            `;
-
+<div class="user">
+<h3>User ${count}</h3>
+<p><b>First Name:</b> ${user.firstName}</p>
+<p><b>Last Name:</b> ${user.lastName}</p>
+<p><b>Username:</b> ${user.username}</p>
+<p><b>Password:</b> ${user.password}</p>
+<p><b>Date of Birth:</b> ${user.dob}</p>
+<p><b>Mobile Number:</b> ${user.mobile}</p>
+<p><b>Address:</b> ${user.address}</p>
+<p><b>PIN Code:</b> ${user.pin}</p>
+<p><b>Gender:</b> ${user.gender}</p>
+</div>
+`;
             count++;
-
-        } catch (e) {
-
-            continue;
-
         }
-
+        catch (e) {
+            continue;
+        }
     }
-
     html += `
-
-    </div>
-
-    </body>
-
-    </html>
-
-    `;
-
+</div>
+</body>
+</html>
+`;
     document.open();
     document.write(html);
     document.close();
